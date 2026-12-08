@@ -18,6 +18,7 @@ const awardSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    eligibilityCriteria: { type: String, trim: true, default: "" },
     category: {
       type: String,
       required: true,

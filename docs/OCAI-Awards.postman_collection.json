@@ -1,0 +1,16 @@
+{
+  "info": { "name": "OCAI Awards API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000/api" }, { "key": "awardId", "value": "" }, { "key": "nominationId", "value": "" }, { "key": "userId", "value": "" }],
+  "item": [
+    { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Fictional User\",\"email\":\"user@example.test\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/register" } },
+    { "name": "Login", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"email\":\"user@example.test\",\"password\":\"Password123!\"}" }, "url": "{{baseUrl}}/auth/login" } },
+    { "name": "Public awards", "request": { "method": "GET", "url": "{{baseUrl}}/awards?page=1&limit=10" } },
+    { "name": "My nominations", "request": { "method": "GET", "url": "{{baseUrl}}/nominations/me" } },
+    { "name": "Submit nomination", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"award\":\"{{awardId}}\",\"nominationType\":\"someone\",\"nomineeName\":\"Fictional Nominee\",\"nomineeEmail\":\"nominee@example.test\",\"nomineeAge\":30,\"mobileNumber\":\"+10000000000\",\"biography\":\"A fictional biography with enough context for the assessment test workflow.\"}" }, "url": "{{baseUrl}}/nominations" } },
+    { "name": "Admin dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard" } },
+    { "name": "Admin users", "request": { "method": "GET", "url": "{{baseUrl}}/admin/users?page=1&limit=10&search=" } },
+    { "name": "Admin user detail", "request": { "method": "GET", "url": "{{baseUrl}}/admin/users/{{userId}}" } },
+    { "name": "Admin all awards", "request": { "method": "GET", "url": "{{baseUrl}}/admin/awards?page=1&limit=10" } },
+    { "name": "Admin nomination decision", "request": { "method": "PATCH", "body": { "mode": "raw", "raw": "{\"status\":\"accepted\",\"adminRemarks\":\"Fictional assessment decision remark.\"}" }, "url": "{{baseUrl}}/admin/nominations/{{nominationId}}/status" } }
+  ]
+}

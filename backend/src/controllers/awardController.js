@@ -68,6 +68,15 @@ export const getAwardById = asyncHandler(async (req, res) => {
   });
 });
 
+export const getAllAwards = asyncHandler(async (req, res) => {
+  const page = Math.max(1, Number(req.query.page) || 1); const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 10)); const filter = {};
+  if (["draft", "published", "closed"].includes(req.query.status)) filter.status = req.query.status;
+  if (req.query.search) filter.$or = [{ title: { $regex: String(req.query.search).trim(), $options: "i" } }, { category: { $regex: String(req.query.search).trim(), $options: "i" } }];
+  const [awards, total] = await Promise.all([Award.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit), Award.countDocuments(filter)]);
+  res.json({ success: true, awards, pagination: { total, page, limit, totalPages: Math.ceil(total / limit) } });
+});
+export const getAwardByIdAdmin = asyncHandler(async (req, res) => { if (!validateId(req.params.id, res)) return; const award = await Award.findById(req.params.id); if (!award) return res.status(404).json({ success: false, message: "Award not found" }); res.json({ success: true, award }); });
+
 export const createAward = asyncHandler(async (req, res) => {
   const {
     title,
@@ -114,6 +123,7 @@ export const updateAward = asyncHandler(async (req, res) => {
   const allowed = [
     "title",
     "description",
+    "eligibilityCriteria",
     "category",
     "year",
     "image",

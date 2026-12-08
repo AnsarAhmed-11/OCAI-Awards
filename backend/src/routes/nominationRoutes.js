@@ -11,7 +11,7 @@ import { protect } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 router.post("/", protect, createNomination);
-router.get("/my", protect, getMyNominations);
+router.get("/me", protect, getMyNominations);
 router.get("/:id", protect, getNominationById);
 
 export default router;

@@ -15,4 +15,4 @@ export const shortDate = (value) =>
       }).format(new Date(value))
     : "—";
 export const statusLabel = (value = "pending") =>
-  value.charAt(0).toUpperCase() + value.slice(1);
+  value === "accepted" ? "Accepted" : value.charAt(0).toUpperCase() + value.slice(1);

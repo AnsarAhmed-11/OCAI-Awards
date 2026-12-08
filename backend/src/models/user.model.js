@@ -24,6 +24,11 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
+    selectedAwardCategories: {
+      type: [String],
+      default: [],
+      validate: { validator: (values) => values.length <= 2, message: "A user may select at most two award categories" },
+    },
   },
   { timestamps: true }
 );

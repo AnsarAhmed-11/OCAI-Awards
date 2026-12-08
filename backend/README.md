@@ -25,12 +25,12 @@ Responses use the existing `{ success, ... }` convention. Auth cookies require c
 | PATCH | `/api/awards/:id` | Admin | Update allowed award fields including `status` |
 | DELETE | `/api/awards/:id` | Admin | Delete award |
 | POST | `/api/nominations` | User | Submit one nomination per award |
-| GET | `/api/nominations/my` | User | List own nominations |
+| GET | `/api/nominations/me` | User | List own nominations |
 | GET | `/api/nominations/:id` | Owner | Read own nomination only |
 | GET | `/api/admin/dashboard` | Admin | User, award, and nomination counts |
 | GET | `/api/admin/nominations?page=1&limit=10&status=pending&award=<id>&search=&sortBy=createdAt&order=desc` | Admin | Filtered nomination list |
 | GET | `/api/admin/nominations/:id` | Admin | Nomination with submitter and award |
-| PATCH | `/api/admin/nominations/:id/status` | Admin | `{ "status": "approved" }` or `rejected` (also `pending`) |
+| PATCH | `/api/admin/nominations/:id/status` | Admin | `{ "status": "accepted", "adminRemarks": "..." }` or `rejected` |
 
 Nomination body: `{ "award": "<award-id>", "nomineeName": "Name", "nomineeEmail": "person@example.com", "organization": "Organization", "reason": "Why they deserve recognition" }`. The server supplies `submittedBy`. Award body requires `title`, `description`, `category`, integer `year`, and unique `slug`; optional fields are `image` and `nominationDeadline` (ISO date). Awards start as drafts; an admin publishes by PATCHing `{"status":"published"}`.
 
@@ -68,11 +68,11 @@ Set a collection variable `baseUrl` to `http://localhost:3000`. Register/login a
 | 16 | POST nomination with `award:"bad-id"` | User | 400 |
 | 17 | Submit nomination for draft award | User | 404 |
 | 18 | Submit nomination for published award with past deadline | User | 400 |
-| 19 | GET `/api/nominations/my` | User | 200 own nominations |
+| 19 | GET `/api/nominations/me` | User | 200 own nominations |
 | 20 | GET `/api/nominations/:another-users-id` | Different user | 404 |
 | 21 | GET `/api/admin/dashboard` | Admin | 200 including published/draft totals |
 | 22 | GET `/api/admin/nominations?status=pending&search=Name&page=1` | Admin | 200 filtered results |
-| 23 | PATCH `/api/admin/nominations/:id/status` with `{ "status":"approved" }` | Admin | 200 populated nomination |
+| 23 | PATCH `/api/admin/nominations/:id/status` with `{ "status":"accepted", "adminRemarks":"..." }` | Admin | 200 populated nomination |
 | 24 | PATCH same endpoint with `{ "status":"rejected" }` | Admin | 200 |
 | 25 | GET `/api/awards?search=award&sortBy=title&order=asc&limit=5` | No | 200 bounded, searched results |
 
